@@ -238,6 +238,9 @@ MRCP_DECLARE(void) mrcp_client_control_channel_log_obj_set(mrcp_control_channel_
 MRCP_DECLARE(apt_bool_t) mrcp_client_control_channel_destroy(mrcp_control_channel_t *channel)
 {
 	if(channel && channel->connection && channel->removed == TRUE) {
+		if(channel->request_timer) {
+			apt_timer_kill(channel->request_timer);
+		}
 		mrcp_connection_t *connection = channel->connection;
 		channel->connection = NULL;
 		apt_log(APT_LOG_MARK,APT_PRIO_NOTICE,"Destroy TCP/MRCPv2 Connection %s",connection->id);
