@@ -240,6 +240,7 @@ MRCP_DECLARE(apt_bool_t) mrcp_client_control_channel_destroy(mrcp_control_channe
 	if(channel && channel->connection && channel->removed == TRUE) {
 		if(channel->request_timer) {
 			apt_timer_kill(channel->request_timer);
+			channel->request_timer = NULL;
 		}
 		mrcp_connection_t *connection = channel->connection;
 		channel->connection = NULL;
